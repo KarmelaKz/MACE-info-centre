@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MACE // Core Access</title>
+    <style>
+        /* ==========================================================================
+   MACE // CORE BRUTALIST LAYOUT
+   ========================================================================== */
+
+:root {
+    /* Twoje niezmienione kolory MACE */
+    --bg-color: #0d0f12;       /* Głęboka, schronowa czerń */
+    --panel-bg: #161a1f;       /* Metaliczny grafit */
+    --atomic-glow: #00ff9d;    /* Uranowa zieleń */
+    --text-color: #e0e6ed;
+    --muted-text: #8892b0;
+    --border-color: #2c353f;
+
+    /* NATURALNA CZCIONKA: Zmiana z monospaced na czysty, czytelny sans-serif */
+    --font-natural: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-natural); /* Aplikacja naturalnej czcionki */
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+
+/* 1. UKŁAD STRONY (Główny Kontener)
+   Sztywne ramy, ostre krawędzie, brak clip-path – czysty brutalizm geometryczny. */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    box-sizing: border-box;
+}
+
+/* 2. ASYMETRYCZNA SIATKA (Grid)
+   Układ bloków dokładnie taki jak na wschodniaflanka.pl/instytut/ */
+.brutalist-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 0; /* Bloki stykają się ze sobą liniami obramowania */
+    border-top: 2px solid var(--border-color);
+    border-left: 2px solid var(--border-color);
+}
+
+/* Uniwersalne klocki siatki z ostrym, grubym Borderem */
+.grid-box {
+    background: var(--panel-bg);
+    padding: 30px;
+    box-sizing: border-box;
+    border-right: 2px solid var(--border-color);
+    border-bottom: 2px solid var(--border-color);
+    border-radius: 0 !important; /* Całkowity brak zaokrągleń */
+    transition: background 0.3s ease;
+}
+
+/* Warianty szerokości bloków (odzwierciedlenie sekcji z Instytutu) */
+.col-12 { grid-column: span 12; } /* Pełna szerokość (np. nagłówek) */
+.col-8  { grid-column: span 8; }  /* Główna treść (szeroka) */
+.col-4  { grid-column: span 4; }  /* Panel boczny / widget (wąska) */
+.col-6  { grid-column: span 6; }  /* Układ pół na pół */
+
+/* 3. NAGŁÓWKI Z LINIAMI PODZIAŁU */
+h1, h2, h3 {
+    font-family: var(--font-natural);
+    font-weight: 800; /* Mocne, gruby akcent brutalistyczny */
+    text-transform: uppercase;
+    letter-spacing: -0.5px; /* Naturalne, ściśnięte litery zamiast szerokich space-kodów */
+    margin-top: 0;
+    color: #fff;
+}
+
+h1 {
+    font-size: 2.5rem;
+    line-height: 1.1;
+    margin-bottom: 20px;
+}
+
+/* 4. FORMULARZE I INPUTY (Styl wstrzykiwania blokowego) */
+.form-group {
+    margin-bottom: 0; /* Przejmujemy kontrolę nad marginesami w siatce */
+}
+
+input[type="text"], textarea {
+    width: 100%;
+    background: #090b0d;
+    border: 2px solid var(--border-color);
+    border-radius: 0; /* Ostre rogi */
+    padding: 15px;
+    color: #fff;
+    font-family: var(--font-natural);
+    font-size: 1rem;
+    box-sizing: border-box;
+}
+
+input:focus, textarea:focus {
+    outline: none;
+    border-color: var(--atomic-glow);
+    background: #12161c;
+}
+
+/* 5. PRZYCISKI (Płaskie, blokowe, bez gradientów i zaokrągleń) */
+.btn-brutal {
+    display: inline-block;
+    width: 100%;
+    padding: 20px;
+    background: transparent;
+    border: 2px solid var(--atomic-glow);
+    color: var(--atomic-glow);
+    font-family: var(--font-natural);
+    font-weight: 700;
+    text-transform: uppercase;
+    text-align: center;
+    cursor: pointer;
+    border-radius: 0;
+    transition: all 0.2s ease;
+}
+
+.btn-brutal:hover {
+    background: var(--atomic-glow);
+    color: var(--bg-color);
+}
+
+/* Responsywność - na telefonach wszystko układa się w jedną kolumnę */
+@media (max-width: 768px) {
+    .brutalist-grid {
+        grid-template-columns: 1fr;
+    }
+    .grid-box {
+        grid-column: span 1 / span 1 !important;
+    }
+}
+    </style>
+</head>
+<body>
+
+<div class="login-container">
+    <div class="core-indicator"></div>
+    <h2>MACE // CONTROL</h2>
+
+    <form action="/admin/login" method="POST">
+        <div class="input-group">
+            <label for="username">Operator ID</label>
+            <input type="text" id="username" name="username" placeholder="Wpisz login..." required>
+        </div>
+
+        <div class="input-group">
+            <label for="password">Security Cipher</label>
+            <input type="password" id="password" name="password" placeholder="Wpisz hasło..." required>
+        </div>
+
+        <div th:if="${param.error}" style="color: #ff4444; text-align: center; margin-bottom: 20px; font-size: 12px;">
+            [Niepoprawne hasło lub login!]
+        </div>
+
+        <button type="submit" class="btn-submit">Uruchom Rdzeń</button>
+    </form>
+
+    <div class="system-status">
+        Status: Reactivity Stable // Secure Connection
+    </div>
+</div>
+
+</body>
+</html>
