@@ -5,6 +5,8 @@ import com.mace.info_centre.Post.Post;
 import com.mace.info_centre.Post.PostRepository;
 import com.mace.info_centre.Stats.Stats;
 import com.mace.info_centre.Stats.StatsRepository;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpSession;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -27,7 +29,7 @@ public class AdminController {
 
     @GetMapping("/login")
     public String showLoginPage(Model model){
-        return "admin-login";
+        return "admin/login";
     }
     @PostMapping("/login")
     public String handleLogin(@RequestParam String username, @RequestParam String password) {
@@ -35,6 +37,15 @@ public class AdminController {
             return "redirect:/admin/dash";
         }
         return "redirect:/admin/login?error";
+    }
+
+    @GetMapping("/logout")
+    public String handleLogout(HttpServletRequest request) {
+        HttpSession session = request.getSession(false);
+        if (session != null) {
+            session.invalidate(); // Całkowite czyszczenie sesji i wylogowanie
+        }
+        return "redirect:/admin/login"; // Powrót do ekranu logowania
     }
 
     @GetMapping("/dash")

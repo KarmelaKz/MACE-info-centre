@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MACE CENTRE // SECURITY ACCESS</title>
+    <style>
+        :root {
+            --bg-color: #000000;       /* Głęboka czerń */
+            --panel-bg: #121212;       /* Bardzo ciemny szary dla bloku logowania */
+            --text-white: #ffffff;     /* Czysta biel */
+            --text-gray: #aaaaaa;      /* Szary dla etykiet i podpowiedzi */
+            --gold-accent: #d4af37;    /* Złoto operacyjne z Twojego szkicu */
+            --border-color: #ffffff;   /* Grube, brutalistyczne białe ramki */
+            --error-red: #ff4444;      /* Czerwień alertu dla błędnego hasła */
+            --font-natural: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-white);
+            font-family: var(--font-natural);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+
+        /* Klockowy, surowy kontener logowania */
+        .login-box {
+            background: var(--panel-bg);
+            width: 100%;
+            max-width: 450px;
+            border: 2px solid var(--border-color);
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.7);
+            box-sizing: border-box;
+        }
+
+        /* Górna sekcja kontenera (Tytuł okna) */
+        .login-header {
+            padding: 25px;
+            border-bottom: 2px solid var(--border-color);
+            text-align: center;
+        }
+
+        .login-header h2 {
+            margin: 0;
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .login-header h2 span {
+            color: var(--gold-accent); /* Złoty akcent na słowo CENTRE */
+        }
+
+        /* Formularz wewnętrzny */
+        .login-form {
+            padding: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group:last-of-type {
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            font-size: 11px;
+            text-transform: uppercase;
+            color: var(--text-gray);
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+            font-weight: 700;
+        }
+
+        /* Płaskie, brutalistyczne inputy bez zaokrągleń */
+        input[type="text"], input[type="password"] {
+            width: 100%;
+            background: var(--bg-color);
+            border: 2px solid var(--border-color);
+            border-radius: 0 !important; /* Całkowity brak zaokrągleń */
+            padding: 15px;
+            color: var(--text-white);
+            font-family: var(--font-natural);
+            font-size: 15px;
+            box-sizing: border-box;
+            transition: all 0.2s ease;
+        }
+
+        /* Po kliknięciu w input – obwódka zmienia się na złoto ze szkicu */
+        input[type="text"]:focus, input[type="password"]:focus {
+            outline: none;
+            border-color: var(--gold-accent);
+            background: #0d0d0d;
+        }
+
+        /* Komunikat o błędzie (np. złe hasło ze Spring Security) */
+        .error-alert {
+            border: 2px solid var(--error-red);
+            background: #2a0808;
+            color: var(--error-red);
+            padding: 12px;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        /* Potężny, blokowy przycisk logowania */
+        .btn-login {
+            display: block;
+            width: 100%;
+            padding: 18px;
+            background: transparent;
+            border: 2px solid var(--gold-accent); /* Złota ramka przycisku */
+            color: var(--gold-accent);
+            font-family: var(--font-natural);
+            font-weight: 800;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            cursor: pointer;
+            border-radius: 0 !important; /* Ostre rogi */
+            transition: all 0.2s ease;
+        }
+
+        .btn-login:hover {
+            background: var(--gold-accent);
+            color: var(--bg-color); /* Odwrócenie kolorów przy najechaniu */
+        }
+
+        /* Dolny pasek informacyjny klocka */
+        .login-footer {
+            border-top: 2px solid var(--border-color);
+            padding: 15px;
+            text-align: center;
+            font-size: 10px;
+            color: var(--text-gray);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            background: var(--bg-color);
+        }
+    </style>
+</head>
+<body>
+
+<div class="login-box">
+
+    <div class="login-header">
+        <h2>MACE // <span>CENTRE</span></h2>
+    </div>
+
+    <form class="login-form" th:action="@{/admin/login}" method="POST">
+
+        <div class="error-alert" th:if="${param.error}">
+            Brak autoryzacji // Niepoprawne dane
+        </div>
+
+        <div class="form-group">
+            <label for="username">Nazwa Użytkownika (Username)</label>
+            <input type="text" id="username" name="username" placeholder="Wprowadź login admina..." required autocomplete="off">
+        </div>
+
+        <div class="form-group">
+            <label for="password">Hasło (Password)</label>
+            <input type="password" id="password" name="password" placeholder="Wprowadź hasło..." required>
+        </div>
+
+        <button type="submit" class="btn-login">Zaloguj</button>
+    </form>
+
+    <div class="login-footer">
+        SECURE AUTHENTICATION PROTOCOL // LEVEL: ROOT
+    </div>
+
+</div>
+
+</body>
+</html>

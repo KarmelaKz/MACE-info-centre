@@ -70,7 +70,7 @@ public class PostController {
     @GetMapping("/admin/post/add")
     public String addPostForm(Model model) {
         model.addAttribute("post", new Post());
-        return "post/admin-add-post"; // wskaże na admin-add-admin-add-post.html
+        return "post/add"; // wskaże na admin-add-add.html
     }
 
     // Przetwarzanie formularza: odbiór tekstów i wgrywanie grafiki na dysk
